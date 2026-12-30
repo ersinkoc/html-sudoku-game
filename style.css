@@ -7,7 +7,7 @@ body {
   min-height:100vh; padding:clamp(24px,8vh,92px) 0;
 }
 header,main { width:calc(var(--size) + 328px); margin:auto }
-header,h1,button,.solution,.toggle,.progress>div,.status span { display:flex; align-items:center }
+header,h1,button,.next,.solution,.toggle,.progress>div,.status span { display:flex; align-items:center }
 header,.toggle,.progress>div { justify-content:space-between }
 header { margin-bottom:28px }
 h1 { margin:0; font-size:40px; letter-spacing:-2px }
@@ -16,22 +16,28 @@ h1 span { color:var(--accent) }
 .logo i { height:10px; background:currentColor; border-radius:3px }
 .logo i:nth-child(3n+2),.logo i:nth-child(7) { opacity:.42 }
 .logo i:nth-child(5) { opacity:1 }
-button,.solution,.levels label,.toggle { cursor:pointer; font:600 15px "Segoe UI",sans-serif }
-button,.solution {
+button,.next,.solution,.levels a,.toggle { cursor:pointer; font:600 15px "Segoe UI",sans-serif }
+button,.next,.solution {
   justify-content:center; gap:9px; color:var(--ink); background:white;
   border:1px solid var(--line); border-radius:12px; min-height:46px; padding:0 16px;
 }
-button:hover,.levels label:hover { background:#f0edff }
+button:hover,.levels a:hover { background:#f0edff }
 svg { width:20px; height:20px; flex:none; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
 main { display:grid; grid-template-columns:var(--size) 300px; grid-template-rows:auto 1fr; gap:18px 28px; counter-reset:filled }
 .game { display:none }
-main:has(#l0:checked) .g0,main:has(#l1:checked) .g1,main:has(#l2:checked) .g2 { display:contents }
+main:not(:has(#orta:target,#zor:target)) .g0,
+#orta:target ~ .g1,
+#zor:target ~ .g2 { display:contents }
 .levels,aside,.board,#help { background:white; border:1px solid var(--line); border-radius:20px; box-shadow:0 10px 32px #2c235608 }
 .levels { grid-column:2; display:flex; padding:6px; border-radius:16px }
-.levels label { flex:1; text-align:center; padding:11px 0; border-radius:11px; color:#64647e }
-.levels label:has(:checked),.solution,#help button { background:var(--accent); color:white }
-.levels input,.solution input { position:absolute; width:1px; height:1px; opacity:0 }
-label:has(> input:focus-visible):is(.solution,.levels label),button:focus-visible { outline:3px solid #aa96ff; outline-offset:3px }
+.levels a { flex:1; text-align:center; padding:11px 0; border-radius:11px; color:#64647e }
+a { text-decoration:none }
+main:not(:has(#orta:target,#zor:target)) a[href="#kolay"],
+#orta:target ~ nav a[href="#orta"],
+#zor:target ~ nav a[href="#zor"],
+.next,#help button { background:var(--accent); color:white }
+.solution input { position:absolute; width:1px; height:1px; opacity:0 }
+.solution:has(input:focus-visible),a:focus-visible,button:focus-visible { outline:3px solid #aa96ff; outline-offset:3px }
 .board {
   grid-area:1/1/3/2; width:var(--size); height:var(--size); align-self:center;
   display:grid; grid-template:repeat(9,1fr)/repeat(9,1fr);
@@ -59,7 +65,7 @@ label:has(> input:focus-visible):is(.solution,.levels label),button:focus-visibl
 .game:has(.reveal:checked) .board label span { display:grid; place-items:center; background:#f0edff }
 .game:has(.reveal:checked) :is(.solution span:last-child,.status .preview),.game:valid:not(:has(.reveal:checked)) .status .win { display:flex }
 .game:valid .board { border-color:#148167 }
-aside { grid-column:2; padding:24px; display:flex; flex-direction:column; gap:14px; justify-content:space-between }
+aside { grid-column:2; padding:20px; display:flex; flex-direction:column; gap:10px; justify-content:space-between }
 .progress { font-weight:600 }
 strong { font-size:15px; color:#71718a }
 strong:before { content:counter(filled); font-size:21px; color:var(--accent) }
@@ -76,7 +82,8 @@ strong:before { content:counter(filled); font-size:21px; color:var(--accent) }
 .toggle input:before { content:""; display:block; background:white; border-radius:50%; width:18px; height:18px }
 .toggle input:checked { background:var(--accent) }
 .toggle input:checked:before { transform:translateX(18px) }
-.solution:hover,#help button:hover { background:#5031c2 }
+.solution:hover { background:#f0edff }
+.next:hover,#help button:hover { background:#5031c2 }
 #help { max-width:min(420px,92vw); color:inherit; padding:26px; line-height:1.55 }
 #help h2 { margin:0 }
 #help::backdrop { background:#17162e77 }
@@ -90,7 +97,7 @@ strong:before { content:counter(filled); font-size:21px; color:var(--accent) }
   .logo { transform:scale(.8); margin-right:4px }
   main { display:flex; flex-direction:column; gap:14px }
   aside { padding:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px }
-  aside>*:nth-child(-n+3) { grid-column:span 2 }
+  aside>*:nth-child(-n+3),aside .next { grid-column:span 2 }
   .status span { padding:9px }
   aside button,.solution { font-size:13px; padding:0 4px; gap:5px }
 }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sudoku</title>
-<link rel="stylesheet" href="style.css">
+<title>Sudoku · 1/10</title>
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 <header>
@@ -17,14 +17,16 @@
 <p>Her satırda, sütunda ve kalın çizgilerle ayrılan her 3 × 3 bölgede 1’den 9’a kadar tüm rakamlar birer kez yer almalı.</p>
 <p>Boş bir kare seç ve rakamı yaz. Değiştirmek için önce sil. Klavyede Tab ve Shift + Tab ile kareler arasında gezebilirsin.</p>
 <p>“Hataları göster” yanlış girişleri kırmızıyla işaretler. Çözümü kapattığında kendi girişlerine geri dönersin.</p>
+<p>Her seviyede 10 bulmaca var. “Yeni oyun” aynı seviyedeki sıradaki bulmacayı açar. 10. bulmacadan sonra ilkine dönersin. “Baştan başla” mevcut bulmacayı temizler.</p>
 <button popovertarget="help">Anladım</button>
 </section>
 <main>
-<div class="levels" role="radiogroup" aria-label="Zorluk">
-<label><input type="radio" name="level" id="l0" checked>Kolay</label>
-<label><input type="radio" name="level" id="l1" >Orta</label>
-<label><input type="radio" name="level" id="l2" >Zor</label>
-</div>
+<span hidden id="kolay"></span><span hidden id="orta"></span><span hidden id="zor"></span>
+<nav class="levels" aria-label="Zorluk">
+<a href="#kolay">Kolay</a>
+<a href="#orta">Orta</a>
+<a href="#zor">Zor</a>
+</nav>
 <form class="game g0" autocomplete="off">
 <div class="board">
 <span class="r0 c0 b0">3</span>
@@ -111,7 +113,7 @@
 </div>
 <aside>
 <div class="progress">
-<div>İlerleme <strong> / 36</strong></div>
+<div>Bulmaca 1/10 <strong aria-label="Doğru girişler"> / 36</strong></div>
 <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="status" role="status">
@@ -122,6 +124,7 @@
 <label class="toggle">Hataları göster <input type="checkbox" class="errors"></label>
 <label class="solution"><input type="checkbox" class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Çözümü göster</span><span>Çözümü gizle</span></label>
 <button type="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6 M3 10a9 9 0 1 1 2 8"/></svg> Baştan başla</button>
+<a class="next" href="oyun-2.html#kolay">Yeni oyun <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </aside>
 </form>
 <form class="game g1" autocomplete="off">
@@ -210,7 +213,7 @@
 </div>
 <aside>
 <div class="progress">
-<div>İlerleme <strong> / 46</strong></div>
+<div>Bulmaca 1/10 <strong aria-label="Doğru girişler"> / 46</strong></div>
 <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="status" role="status">
@@ -221,6 +224,7 @@
 <label class="toggle">Hataları göster <input type="checkbox" class="errors"></label>
 <label class="solution"><input type="checkbox" class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Çözümü göster</span><span>Çözümü gizle</span></label>
 <button type="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6 M3 10a9 9 0 1 1 2 8"/></svg> Baştan başla</button>
+<a class="next" href="oyun-2.html#orta">Yeni oyun <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </aside>
 </form>
 <form class="game g2" autocomplete="off">
@@ -309,7 +313,7 @@
 </div>
 <aside>
 <div class="progress">
-<div>İlerleme <strong> / 54</strong></div>
+<div>Bulmaca 1/10 <strong aria-label="Doğru girişler"> / 54</strong></div>
 <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="status" role="status">
@@ -320,6 +324,7 @@
 <label class="toggle">Hataları göster <input type="checkbox" class="errors"></label>
 <label class="solution"><input type="checkbox" class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Çözümü göster</span><span>Çözümü gizle</span></label>
 <button type="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6 M3 10a9 9 0 1 1 2 8"/></svg> Baştan başla</button>
+<a class="next" href="oyun-2.html#zor">Yeni oyun <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </aside>
 </form>
 </main>
