@@ -96,3 +96,45 @@ strong:before { content:counter(filled); font-size:21px; color:var(--accent) }
 }
 
 
+
+/* A little bee hovering beside the help button */
+header { position:relative }
+.bee {
+  position:absolute; right:169px; top:0; width:60px; height:52px;
+  pointer-events:none; transform:rotate(12deg);
+  filter:drop-shadow(0 4px 2px #30204c16);
+}
+.bee>* , .bee::before, .bee::after, .bee span::before, .bee span::after {
+  position:absolute; content:"";
+}
+.bee i {
+  width:19px; height:26px; top:0; left:17px; background:#c5f1ff;
+  border:2px solid var(--ink); border-radius:70% 70% 40% 70%;
+  transform-origin:bottom center; transform:rotate(-44deg);
+}
+.bee i+i { left:21px; transform:rotate(18deg); background:#e1faff }
+.bee::before { top:30px; left:0; border:5px solid transparent; border-right:10px solid var(--ink) }
+.bee b {
+  left:9px; top:19px; width:41px; height:29px; border:2px solid var(--ink);
+  border-radius:50%; background:repeating-linear-gradient(90deg,#ffca38 0 7px,var(--ink) 7px 13px);
+  box-shadow:inset 0 -4px #a6540022;
+}
+.bee span {
+  right:1px; top:17px; width:28px; height:28px; border:2px solid var(--ink);
+  border-radius:50%; background:radial-gradient(ellipse at 22% 64%,#ff9280 0 12%,transparent 14%),#ffda55;
+}
+.bee span::before { width:4px; height:5px; background:var(--ink); border-radius:50%; left:7px; top:8px; box-shadow:11px 0 var(--ink) }
+.bee span::after { left:11px; top:14px; width:5px; height:3px; border:2px solid var(--ink); border-top:0; border-radius:0 0 9px 9px }
+.bee::after { right:5px; top:10px; width:10px; height:8px; border-inline:2px solid var(--ink); border-radius:30%; transform:rotate(12deg) }
+@media(prefers-reduced-motion:no-preference) {
+  .bee { animation:hover-bee 2.8s ease-in-out infinite alternate }
+  .bee i { animation:flutter .18s ease-in-out infinite alternate }
+  @keyframes hover-bee { to { translate:0 -6px; rotate:-9deg } }
+  @keyframes flutter { to { scale:1 .77 } }
+}
+@media(max-width:820px) {
+  .bee { right:134px; top:-7px; scale:.7; transform-origin:right center }
+}
+@media(max-width:360px) {
+  .bee { right:42px; top:-24px; scale:.45 }
+}
